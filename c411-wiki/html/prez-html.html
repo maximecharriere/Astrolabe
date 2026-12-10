@@ -1,0 +1,768 @@
+<article
+  data-v-6a866a45=""
+  class="bg-default dark:bg-emerald-950/40 rounded-2xl border border-default dark:border-emerald-800/50 overflow-hidden"
+>
+  <div
+    data-v-6a866a45=""
+    class="p-6 sm:p-8 border-b border-muted dark:border-emerald-800/30"
+  >
+    <div data-v-6a866a45="" class="flex items-start justify-between gap-4">
+      <div data-v-6a866a45="" class="flex items-center gap-4">
+        <div
+          data-v-6a866a45=""
+          class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center"
+        >
+          <span
+            data-v-6a866a45=""
+            class="iconify i-heroicons:arrow-up-on-square w-6 h-6 text-emerald-600 dark:text-emerald-400"
+            aria-hidden="true"
+          ></span>
+        </div>
+        <div data-v-6a866a45="">
+          <h1
+            data-v-6a866a45=""
+            class="text-2xl sm:text-3xl font-bold text-highlighted"
+          >
+            PREZ HTML
+          </h1>
+          <p data-v-6a866a45="" class="text-sm text-muted mt-1">
+            Dernière modification par
+            <strong data-v-6a866a45="" class="text-default">corridor</strong> le
+            27 octobre 2026 à 01:29
+          </p>
+        </div>
+      </div>
+      <!---->
+    </div>
+  </div>
+  <!---->
+  <div data-v-6a866a45="" class="p-6 sm:p-8">
+    <div
+      data-v-6a866a45=""
+      class="wiki-content prose prose-slate dark:prose-invert max-w-none prose-headings:text-highlighted dark:prose-headings:text-emerald-50 prose-p:text-default dark:prose-p:text-emerald-200/80 prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline prose-strong:text-highlighted dark:prose-strong:text-white prose-ul:text-default dark:prose-ul:text-emerald-200/80 prose-ol:text-default dark:prose-ol:text-emerald-200/80 prose-li:marker:text-emerald-500"
+    >
+      <h1 id="la-presentation-html">La Présentation HTML</h1>
+      La présentation HTML permet de rédiger la description d'un torrent en
+      <strong>HTML brut</strong>, au lieu du BBCode standard ou de la
+      présentation générée automatiquement. Elle offre un contrôle total sur la
+      mise en page : colonnes, grilles, dégradés, badges, tableaux stylés,
+      sections repliables, sommaire cliquable, liens externes, éléments inclinés
+      ou superposés... tout ce qu'un éditeur BBCode ne permet pas.<br />
+      <div class="my-2">
+        <img
+          src="https://i.imgur.com/RnFSuuz.png"
+          alt=""
+          class="max-w-full rounded-lg inline-block align-middle my-2"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        />
+      </div>
+      <br />
+      <h2 id="qui-peut-lx27utiliser">Qui peut l'utiliser ?</h2>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          <strong>Team Interne</strong> : tous les membres, quel que soit le
+          grade
+        </li>
+        <li style="margin: 0.125rem 0">
+          <strong>Team Résidente</strong> : grades G0 et G3
+        </li>
+        <li style="margin: 0.125rem 0">
+          <strong>Modérateurs</strong> et au-dessus
+        </li>
+      </ul>
+      <p>
+        Un accès nouvellement accordé peut mettre jusqu'à 30 minutes à
+        apparaître.
+      </p>
+      <p></p>
+      <h2 id="comment-y-acceder">Comment y accéder ?</h2>
+      <p>
+        Sur la page d'upload, dans le bloc <strong>Description</strong>, trois
+        onglets sont disponibles :
+      </p>
+      <ol class="list-decimal pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          <strong>Standard (BBCode)</strong> — l'éditeur BBCode classique
+        </li>
+        <li style="margin: 0.125rem 0">
+          <strong>HTML brut</strong> — l'éditeur HTML (visible uniquement si
+          vous avez l'accès)
+        </li>
+        <li style="margin: 0.125rem 0">
+          <strong>Généré automatiquement</strong> — la présentation auto depuis
+          TMDB / NFO
+        </li>
+      </ol>
+      <p>
+        Cliquez sur l'onglet <strong>HTML brut</strong>, collez votre code HTML,
+        puis cliquez sur <strong>Aperçu</strong>. L'aperçu passe par le même
+        nettoyage que la publication :
+        <strong>ce que vous voyez est exactement ce qui sera conservé</strong>.
+        Si un style disparaît dans l'aperçu, c'est qu'il est refusé (voir plus
+        bas).
+      </p>
+      <p>
+        La présentation est affichée dans un cadre isolé : le style du site ne
+        s'y applique pas, et le vôtre n'en sort pas. Taille maximale : 500 000
+        caractères.
+      </p>
+      <p></p>
+      <h2 id="ce-qui-est-autorise">Ce qui est autorisé</h2>
+      <p></p>
+      <h3 id="balises">Balises</h3>
+      <table class="w-full border-collapse my-4">
+        <tbody>
+          <tr>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Usage
+            </th>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Balises
+            </th>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Blocs
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              div, p, section, article, header, footer, main, aside, nav,
+              figure, figcaption, blockquote, pre, hr, br
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Titres
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              h1 à h6
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Texte
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              span, strong, b, em, i, u, s, del, ins, mark, small, sub, sup,
+              abbr, cite, q, kbd, samp, var, code, time
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Listes
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              ul, ol, li, dl, dt, dd
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Tableaux
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              table, thead, tbody, tfoot, tr, th, td, caption, colgroup, col
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Images
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              img, picture, source
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Liens
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              a
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Repliables
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              details, summary
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      Toute autre balise est supprimée.
+      <h3 id="attributs">Attributs</h3>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          Partout : <strong>style</strong>, <strong>id</strong>, alt, title,
+          lang, dir, hidden
+        </li>
+        <li style="margin: 0.125rem 0">Liens : href</li>
+        <li style="margin: 0.125rem 0">
+          Images : src, srcset, width, height, loading, decoding ; source :
+          type, media
+        </li>
+        <li style="margin: 0.125rem 0">
+          Tableaux : border, cellpadding, cellspacing, colspan, rowspan, scope,
+          align, valign, span
+        </li>
+        <li style="margin: 0.125rem 0">
+          Listes : type, start, reversed, value ; details : open ; time :
+          datetime
+        </li>
+      </ul>
+      <p></p>
+      <h3 id="liens-externes">Liens externes</h3>
+      <p>
+        Les liens <strong>https://</strong>, <strong>http://</strong> et
+        <strong>mailto:</strong> sont cliquables et s'ouvrent dans un nouvel
+        onglet. Un site de confiance (TMDB, IMDb, Wikipédia, AlloCiné, Discogs,
+        Steam...) s'ouvre directement ; tout autre site passe par
+        l'avertissement de lien externe, comme dans une description standard.
+      </p>
+      <p>
+        Pour pointer vers une page de C411, écrivez l'adresse complète :
+        <strong>https://c411.org/...</strong>. Une adresse relative
+        (<strong>/torrents/...</strong>) est supprimée.
+      </p>
+      <h3 id="ancres-internes-sommaire">Ancres internes (sommaire)</h3>
+      Donnez un <strong>id</strong> à une section et pointez dessus avec
+      <strong>href="#..."</strong> :
+      <pre
+        class="bg-muted text-default dark:bg-black rounded-lg p-4 my-4 overflow-x-auto"
+      ><code class="text-primary-400 text-sm font-mono"><a href="#specs" rel="noopener noreferrer" class="text-primary-500 hover:text-primary-400 underline" target="_blank">Spécifications</a><br>...<br>...</code></pre>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          Un id : lettres, chiffres, tiret et underscore, 64 caractères maximum
+        </li>
+        <li style="margin: 0.125rem 0">
+          Le clic fait défiler la page jusqu'à la section, sous l'en-tête du
+          site
+        </li>
+        <li style="margin: 0.125rem 0">
+          Une ancre qui vise l'intérieur d'un <strong>details</strong> fermé
+          l'ouvre automatiquement (pratique pour un lien « voir le NFO »)
+        </li>
+      </ul>
+      <p></p>
+      <h3 id="mise-en-page">Mise en page</h3>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          Flexbox et grilles : display, flex-*, grid-*, gap, align-*, justify-*
+        </li>
+        <li style="margin: 0.125rem 0">
+          Boîtes : width, height (et min/max), padding, margin, border (et ses
+          côtés), border-radius, box-shadow, overflow, box-sizing
+        </li>
+        <li style="margin: 0.125rem 0">
+          Texte : color, font-size, font-weight, font-family, font-style,
+          line-height, letter-spacing, text-align, text-transform,
+          text-decoration, white-space, word-break, font-variant-numeric...
+        </li>
+        <li style="margin: 0.125rem 0">
+          Fonds : background-color, et <strong>background</strong> avec un
+          dégradé (linear-, radial-, conic-gradient)
+        </li>
+        <li style="margin: 0.125rem 0">
+          Couleurs : hex, rgb(), hsl(), oklch(), color-mix()... ; calculs :
+          calc(), min(), max(), clamp(), var()
+        </li>
+        <li style="margin: 0.125rem 0">
+          Superposition : <strong>position: relative</strong> et
+          <strong>position: absolute</strong>, top/right/bottom/left, z-index
+        </li>
+        <li style="margin: 0.125rem 0">
+          Divers : opacity, cursor, visibility, list-style-type, columns,
+          transition
+        </li>
+      </ul>
+      <p></p>
+      <h3 id="transformations-2d">Transformations 2D</h3>
+      transform avec translate, scale, rotate, skew et matrix, ainsi que les
+      propriétés translate, scale, rotate et transform-origin. Idéal pour un
+      ruban en coin, une affiche inclinée ou un badge posé de travers :
+      <pre
+        class="bg-muted text-default dark:bg-black rounded-lg p-4 my-4 overflow-x-auto"
+      ><code class="text-primary-400 text-sm font-mono">REMUX<br><a href="..." target="_blank" rel="noopener noreferrer" class="blocked-image-url">...</a></code></pre>
+      Limites : agrandissement 100× maximum, déplacement 10 000 px maximum,
+      angle 3 600° maximum, skew jamais à moins de 5° de 90°. Unités : px, em,
+      rem, ch, ex ou % (pas de vw, vh, vmin, vmax).
+      <p></p>
+      <h2 id="variables-css-du-theme">Variables CSS du thème</h2>
+      Le site injecte ces variables, qui suivent le thème clair ou sombre de
+      chaque membre. Utilisez-les pour que votre présentation reste lisible dans
+      les deux thèmes. Donnez une valeur de secours pour que le fichier
+      s'affiche aussi hors du site :
+      <strong>color: var(--c411-text-primary, #f0fdf4)</strong>.
+      <table class="w-full border-collapse my-4">
+        <tbody>
+          <tr>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Variable
+            </th>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Rôle
+            </th>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Sombre
+            </th>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Clair
+            </th>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-bg-card
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Fond de la présentation
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #0f172a
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #eeebe4
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-bg-primary
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Fond le plus profond
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #030d0a
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #d6d1c3
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-bg-secondary
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Fond de panneau
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #071a14
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #e9e6dd
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-bg-tertiary
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Fond atténué
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #0d2a22
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #dfdacd
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-text-primary
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Texte principal
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #f0fdf4
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #0f172b
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-text-secondary
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Texte secondaire
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #bbf7d0
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #314158
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-text-muted
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Texte discret
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #86efac
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #45556c
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-border
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Bordures
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #134e3a
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #d5d1c5
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-accent
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Accent violet
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #a855f7
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #a855f7
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-accent-start
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Début du dégradé d'accent
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #8b5cf6
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #8b5cf6
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-accent-end
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Fin du dégradé d'accent
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #d946ef
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #d946ef
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-success
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Vert
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #34d399
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #34d399
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-warning
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Jaune
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #fbbf24
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #fbbf24
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-error
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Rouge
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #f87171
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #f87171
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              --c411-info
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              Bleu
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #60a5fa
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              #60a5fa
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <strong>Attention :</strong> sur un bloc dont vous fixez vous-même le fond
+      sombre (un bandeau d'en-tête par exemple), fixez aussi la couleur du
+      texte. Avec --c411-text-primary, le texte devient sombre en thème clair et
+      disparaît sur votre fond.
+      <p></p>
+      <h2 id="ce-qui-est-interdit">Ce qui est interdit</h2>
+      <p>
+        Le HTML est <strong>nettoyé automatiquement</strong> par le serveur. Ce
+        qui est refusé est supprimé en silence : vérifiez toujours l'aperçu.
+      </p>
+      <h3 id="balises-et-attributs-supprimes">
+        Balises et attributs supprimés
+      </h3>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          script, style, link, meta, base, iframe, object, embed, svg, math,
+          canvas, video, audio
+        </li>
+        <li style="margin: 0.125rem 0">
+          Formulaires : form, input, button, select, textarea ; ainsi que
+          dialog, template, noscript, marquee, map, area
+        </li>
+        <li style="margin: 0.125rem 0">
+          Attributs : <strong>class</strong>, data-*, tous les événements
+          (onclick, onload, onerror...), contenteditable, autofocus, ping
+        </li>
+      </ul>
+      <p>
+        Tout le style s'écrit donc <strong>dans l'attribut style</strong> de
+        chaque élément : pas de bloc style, pas de classes.
+      </p>
+      <h3 id="liens-et-images">Liens et images</h3>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          Liens javascript:, data: et adresses relatives : le lien est retiré,
+          le texte reste
+        </li>
+        <li style="margin: 0.125rem 0">
+          Liens vers une adresse /api/ du site : ignorés au clic
+        </li>
+        <li style="margin: 0.125rem 0">
+          Images hors des hébergeurs autorisés (TMDB, imgbox, pixhost,
+          zupimages, noelshack, casimages, imgur...) : remplacées par un lien
+          texte vers l'image
+        </li>
+      </ul>
+      <p></p>
+      <h3 id="css-refuse">CSS refusé</h3>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          <strong>url()</strong>, partout : donc aucune image de fond, seulement
+          des couleurs et des dégradés
+        </li>
+        <li style="margin: 0.125rem 0">position: fixed et position: sticky</li>
+        <li style="margin: 0.125rem 0">
+          filter, backdrop-filter, clip-path, mask, mix-blend-mode,
+          pointer-events, appearance
+        </li>
+        <li style="margin: 0.125rem 0">
+          animation et @keyframes, will-change, content
+        </li>
+        <li style="margin: 0.125rem 0">
+          Transformations 3D : rotateX/Y/Z, translateZ, perspective, *3d()
+        </li>
+        <li style="margin: 0.125rem 0">
+          Unités d'écran dans les transformations : vw, vh, vmin, vmax
+        </li>
+        <li style="margin: 0.125rem 0">
+          Fonctions hors liste : image-set(), attr(), env()... (seules les
+          couleurs, calculs, dégradés, var(), repeat(), minmax(), fit-content(),
+          cubic-bezier() et steps() passent)
+        </li>
+        <li style="margin: 0.125rem 0">
+          Antislash et commentaires CSS (<strong>\</strong>,
+          <strong>/*</strong>), même entre guillemets
+        </li>
+        <li style="margin: 0.125rem 0">
+          Parenthèses ou crochets non refermés, accolades : toute la déclaration
+          saute
+        </li>
+      </ul>
+      <p></p>
+      <h3 id="pieges-frequents">Pièges fréquents</h3>
+      Ces propriétés courantes ne sont pas prises en charge et sont supprimées :
+      <table class="w-full border-collapse my-4">
+        <tbody>
+          <tr>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              Refusé
+            </th>
+            <th
+              class="border border-accented dark:border-primary-700 p-2 bg-muted text-default dark:bg-primary-900/50 font-semibold"
+            >
+              À utiliser à la place
+            </th>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              list-style: none
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              list-style-type: none
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              font: 700 12px sans-serif
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              font-weight, font-size, font-family séparément
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              background-image, background-size, background-position
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              background: linear-gradient(...)
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              border-top-left-radius (et les autres coins)
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              border-radius: 12px 0 0 0
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              inset: 0
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              top, right, bottom, left
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              place-items, place-content
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              align-items + justify-items
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              text-shadow, aspect-ratio, object-fit, line-clamp, accent-color,
+              text-underline-offset
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              non disponibles
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              -webkit-transform, -moz-transform
+            </td>
+            <td class="border border-accented dark:border-primary-700 p-2">
+              transform, sans préfixe
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2 id="exemple-complet">Exemple complet</h2>
+      <p>
+        Un exemple de présentation HTML est disponible ici
+        <a
+          href="https://pastebin.com/1hNBPWq6"
+          rel="noopener noreferrer"
+          class="text-primary-500 hover:text-primary-400 underline"
+          target="_blank"
+          >https://pastebin.com/1hNBPWq6</a
+        >. Il illustre un cas réel (Blade Runner 2049 en UHD Remux) et passe le
+        nettoyage sans perdre un seul style :
+      </p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0">
+        <li style="margin: 0.125rem 0">
+          En-tête avec dégradé, badges, score TMDB et ruban « REMUX » en coin
+          (position absolue + rotation)
+        </li>
+        <li style="margin: 0.125rem 0">
+          Boutons de liens externes vers TMDB, IMDb et Wikipédia
+        </li>
+        <li style="margin: 0.125rem 0">
+          Sommaire cliquable vers chaque section
+        </li>
+        <li style="margin: 0.125rem 0">
+          Affiche inclinée avec une pastille « 4K UHD » superposée
+        </li>
+        <li style="margin: 0.125rem 0">Grille de spécifications techniques</li>
+        <li style="margin: 0.125rem 0">Tableau du contenu du torrent</li>
+        <li style="margin: 0.125rem 0">
+          Captures d'écran dans un bloc repliable
+        </li>
+        <li style="margin: 0.125rem 0">
+          Notes de l'uploader, avec un lien qui ouvre le NFO replié
+        </li>
+        <li style="margin: 0.125rem 0">Lien « Retour en haut »</li>
+      </ul>
+      <p>
+        Le fichier commence par un commentaire qui reprend les variables CSS et
+        les pièges les plus fréquents.
+      </p>
+    </div>
+  </div>
+  <!---->
+  <div
+    data-v-6a866a45=""
+    class="px-6 sm:px-8 py-4 bg-default dark:bg-emerald-950/60 border-t border-muted dark:border-emerald-800/30"
+  >
+    <div data-v-6a866a45="" class="flex items-center justify-between">
+      <a
+        data-v-6a866a45=""
+        href="/wiki/upload-rules"
+        class="inline-flex items-center gap-2 text-sm text-default hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+        ><span
+          data-v-6a866a45=""
+          class="iconify i-heroicons:arrow-left w-4 h-4"
+          aria-hidden="true"
+        ></span>
+        Guide de l'Uploader</a
+      >
+    </div>
+  </div>
+</article>

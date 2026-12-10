@@ -1,0 +1,402 @@
+<article
+  data-v-6a866a45=""
+  class="bg-default dark:bg-emerald-950/40 rounded-2xl border border-default dark:border-emerald-800/50 overflow-hidden"
+>
+  <div
+    data-v-6a866a45=""
+    class="p-6 sm:p-8 border-b border-muted dark:border-emerald-800/30"
+  >
+    <div data-v-6a866a45="" class="flex items-start justify-between gap-4">
+      <div data-v-6a866a45="" class="flex items-center gap-4">
+        <div
+          data-v-6a866a45=""
+          class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center"
+        >
+          <span
+            data-v-6a866a45=""
+            class="iconify i-heroicons:shield-check w-6 h-6 text-emerald-600 dark:text-emerald-400"
+            aria-hidden="true"
+          ></span>
+        </div>
+        <div data-v-6a866a45="">
+          <h1
+            data-v-6a866a45=""
+            class="text-2xl sm:text-3xl font-bold text-highlighted"
+          >
+            Le DETAG et Manipulation de NFO : Les pratiques interdites
+          </h1>
+          <p data-v-6a866a45="" class="text-sm text-muted mt-1">
+            Dernière modification par
+            <strong data-v-6a866a45="" class="text-default">aizzn</strong> le 16
+            mai 2026 à 01:13
+          </p>
+        </div>
+      </div>
+      <!---->
+    </div>
+  </div>
+  <!---->
+  <div data-v-6a866a45="" class="p-6 sm:p-8">
+    <div
+      data-v-6a866a45=""
+      class="wiki-content prose prose-slate dark:prose-invert max-w-none prose-headings:text-highlighted dark:prose-headings:text-emerald-50 prose-p:text-default dark:prose-p:text-emerald-200/80 prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline prose-strong:text-highlighted dark:prose-strong:text-white prose-ul:text-default dark:prose-ul:text-emerald-200/80 prose-ol:text-default dark:prose-ol:text-emerald-200/80 prose-li:marker:text-emerald-500"
+    >
+      <p>Difficulté : Débutant&nbsp;</p>
+      <p>Temps de lecture : 5 minutes</p>
+      <h1 id="le-detag-et-manipulation-de-nfo-les-pratiques-inte">
+        <strong
+          >Le DETAG et Manipulation de NFO : Les pratiques interdites</strong
+        >
+      </h1>
+      <p>
+        <em
+          >Quatre types, des sanctions, et comment ne pas se faire prendre par
+          mégarde.</em
+        >
+      </p>
+      <h2 id="en-une-phrase">En une phrase</h2>
+      <p></p>
+      <p>
+        <strong>Détaguer une release</strong>, c'est retirer ou remplacer le tag
+        d'origine d'une équipe ou d'un releaser, puis remettre le fichier en
+        partage sans cette signature.
+        <strong>C'est interdit sur C411.</strong> Il existe quatre types de
+        DETAG, classés par gravité.
+      </p>
+      <p></p>
+      <h2 id="pourquoi-cest-interdit">Pourquoi c'est interdit</h2>
+      <p></p>
+      <p></p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>
+            <strong>Respect du travail</strong> : le tag est la signature de la
+            personne ou de l'équipe qui a fait le rip, l'encode ou la
+            traduction. Le retirer revient à effacer leur identité.
+          </p>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>
+            <strong>Cohérence du tracker</strong> : sans tag commun, on ne peut
+            plus repérer les doublons, et le cross-seed entre trackers casse.
+          </p>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>
+            <strong>Confiance communautaire</strong> : les équipes qui voient
+            leurs releases redistribuées sans crédit refusent ensuite de venir
+            sur le tracker. C'est tout le monde qui perd au change.
+          </p>
+        </li>
+      </ul>
+      <p></p>
+      <p></p>
+      <h2 id="1-detag-de-filename">1. DETAG de filename</h2>
+      <p></p>
+      <p>
+        <strong>Définition</strong> : le titre du torrent porte un tag d'équipe,
+        mais aucun fichier media du torrent ne le porte. À 99% le signe d'un
+        fichier renommé manuellement (souvent par une stack
+      </p>
+      <pre><code>*arr</code></pre>
+      <p>ou un copier-coller maladroit).</p>
+      <p><strong>Exemple flagrant</strong> :</p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>Titre :</p>
+          <pre><code>Movie.2024.MULTI.VFF.1080p.BluRay.x264-TFA</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>Fichier dans le torrent :</p>
+          <pre><code>Movie.2024.mkv</code></pre>
+          <p>(sans</p>
+          <pre><code>-TFA</code></pre>
+          <p>à la fin)</p>
+        </li>
+      </ul>
+      <p></p>
+      <p>
+        <strong>Comment éviter l'erreur</strong> : avant d'uploader, renommez
+        chaque fichier media pour qu'il finisse par le tag d'origine. Si vous
+        utilisez une stack *arr (Sonarr, Radarr) qui renomme automatiquement,
+        vérifiez le pattern de renommage et ajoutez le tag à la fin.
+      </p>
+      <p>
+        <strong>Sanction</strong> : 1ère fois → message éducatif. Récidive →
+        perte du statut certifié et ban upload temporaire.
+      </p>
+      <p></p>
+      <h2 id="2-detag-de-coherence">2. DETAG de cohérence</h2>
+      <p></p>
+      <p>
+        <strong>Définition</strong> : un tag est présent à plusieurs endroits
+        (titre, NFO, fichiers) mais ils ne sont pas cohérents entre eux. C'est
+        un vol d'identité multi-sources : l'uploader prétend qu'une release
+        vient d'une équipe alors que les preuves disent autre chose.
+      </p>
+      <p><strong>Exemple flagrant</strong> :</p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>Titre :</p>
+          <pre><code>Movie.2024.MULTI.VFF.1080p.BluRay.x264-MyTeam</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>NFO contient :</p>
+          <pre><code>Release : TFA</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>Fichier dans le torrent :</p>
+          <pre><code>Movie.2024.MULTI.VFF.1080p.BluRay.x264-TFA.mkv</code></pre>
+        </li>
+      </ul>
+      <p></p>
+      <p>Dans cet exemple, deux sources sur trois disent</p>
+      <pre><code>-TFA</code></pre>
+      <p>. Le titre</p>
+      <pre><code>-MyTeam</code></pre>
+      <p>est manifestement incohérent.</p>
+      <p>
+        <strong>Cas particulier</strong> : si le titre porte un tag d'une
+        <strong>source de DETAG connue</strong> (Wawacity par exemple) ou d'une
+        <strong>équipe bannie</strong> (k0RE), c'est bloqué directement sans
+        même comparer aux autres sources.
+      </p>
+      <p>
+        <strong>Comment éviter l'erreur</strong> : alignez le tag entre titre,
+        NFO et fichiers. Si vous récupérez un fichier d'une autre source,
+        conservez le tag d'origine.
+      </p>
+      <p>
+        <strong>Sanction</strong> : perte du statut certifié + ban upload
+        temporaire. Récidive → ban upload prolongé.
+      </p>
+      <p></p>
+      <h2 id="3-detag-par-omission-notag">3. DETAG par omission (NOTAG)</h2>
+      <p></p>
+      <p><strong>Définition</strong> : le titre prétend</p>
+      <pre><code>-NOTAG</code></pre>
+      <p>
+        (release sans équipe identifiable) mais une autre source porte un tag
+        d'équipe identifiable. À 99% un effacement de signature par paresse.
+      </p>
+      <p><strong>Exemple flagrant</strong> :</p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>Titre :</p>
+          <pre><code>Knuckles.S01E01.MULTI.1080p.PMTP.WEB-DL.DDP2.0.HDR.H265-NOTAG</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>NFO contient :</p>
+          <pre><code>Release : TFA</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>Fichier dans le torrent :</p>
+          <pre><code>Knuckles.S01E01.MULTI.1080p.PMTP.WEB-DL.DDP2.0.HDR.H265-TFA.mkv</code></pre>
+        </li>
+      </ul>
+      <p></p>
+      <p>
+        L'uploader savait que c'était une release TFA et a quand même mis NOTAG
+        dans le titre. Effacement délibéré.
+      </p>
+      <p><strong>NOTAG légitime</strong> :</p>
+      <pre><code>-NOTAG</code></pre>
+      <p>
+        est valide uniquement quand
+        <strong>aucune équipe d'origine n'est identifiable</strong>. Dans ce
+        cas,
+      </p>
+      <pre><code>NOTAG</code></pre>
+      <p>
+        doit apparaître partout : titre, NFO et nom des fichiers media. Si vous
+        remettez en partage un vieux fichier sans NFO sans nom d'équipe, c'est
+        un cas légitime.<strong>Comment éviter l'erreur</strong> : ne mettez
+      </p>
+      <pre><code>-NOTAG</code></pre>
+      <p>
+        que si vous avez vraiment cherché et n'avez rien trouvé. Si vous trouvez
+        le tag d'origine, utilisez-le.
+      </p>
+      <p>
+        <strong>Sanction</strong> : perte du statut certifié + ban upload
+        temporaire. Récidive → ban upload prolongé.
+      </p>
+      <p></p>
+      <h2 id="4-detag-retag-le-crime">4. DETAG RETAG (le crime)</h2>
+      <p></p>
+      <p>
+        <strong>Définition</strong> : l'uploader remplace volontairement le tag
+        de l'équipe d'origine par son propre pseudo, dans le but de s'approprier
+        le mérite du travail. C'est le DETAG le plus grave car il y a intention
+        claire d'attribuer à soi le travail d'un autre.
+      </p>
+      <p><strong>Exemple flagrant</strong> :</p>
+      <ul class="list-disc pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>Titre :</p>
+          <pre><code>Film.2024.MULTI.VFF.1080p.BluRay.x264-MonPseudo</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>NFO contient :</p>
+          <pre><code>Release : Slay3R</code></pre>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>Fichier dans le torrent :</p>
+          <pre><code>Film.2024.MULTI.VFF.1080p.BluRay.x264-Slay3R.mkv</code></pre>
+        </li>
+      </ul>
+      <p></p>
+      <p>Le NFO et le fichier portent tous les deux</p>
+      <pre><code>Slay3R</code></pre>
+      <p>
+        . L'uploader a juste remplacé le tag dans le titre par son pseudo. Vol
+        d'identité caractérisé.
+      </p>
+      <p>
+        <strong>Comment éviter l'erreur</strong> : il n'y a pas d'excuse. Si
+        vous repostez le travail d'une autre équipe, gardez son tag. Si vous
+        voulez créer votre propre release, refaites un encode différent et
+        signez-le proprement.
+      </p>
+      <p>
+        <strong>Sanction</strong> : <strong>ban tracker</strong>. Pas de seconde
+        chance.
+      </p>
+      <p></p>
+      <h2 id="cas-particuliers-a-connaitre">Cas particuliers à connaître</h2>
+      <p></p>
+      <p>
+        <strong>Source pure BDMV ou ISO</strong> : aucune signature dans les
+        fichiers
+      </p>
+      <pre><code>.m2ts</code></pre>
+      <p>,</p>
+      <pre><code>.bdmv</code></pre>
+      <p>ou</p>
+      <pre><code>.iso</code></pre>
+      <p>. C'est normal et le système ne flag pas</p>
+      <pre><code>NOTAG</code></pre>
+      <p>
+        ou DETAG de filename dans ce cas.<strong
+          >Encode personnel sans tag d'origine retrouvable</strong
+        >
+        : si vous avez un fichier ancien sans NFO et sans nom d'équipe
+        identifiable, vous pouvez publier en
+      </p>
+      <pre><code>-NOTAG</code></pre>
+      <p>à condition d'ajouter aussi</p>
+      <pre><code>-NOTAG</code></pre>
+      <p>
+        au nom des fichiers pour cohérence.<strong
+          >Sous-types de codec audio</strong
+        >
+        (
+      </p>
+      <pre><code>AAC-LC</code></pre>
+      <p>,</p>
+      <pre><code>DTS-HD MA</code></pre>
+      <p>,</p>
+      <pre><code>AAC-HE</code></pre>
+      <p>
+        ) : ce sont des spécificités techniques du codec, pas des tags d'équipe.
+        Le moteur les ignore.<strong>Tirets internes au nom d'équipe</strong> (
+      </p>
+      <pre><code>Tsundere-Raws</code></pre>
+      <p>,</p>
+      <pre><code>WEB-DL</code></pre>
+      <p>) : reconnus par normalisation. Pas de faux positif.</p>
+      <p></p>
+      <h2 id="bypass-certifie">Bypass certifié</h2>
+      <p></p>
+      <p>
+        Pour les uploaders certifiés dans la catégorie du torrent, les
+        avertissements de <strong>sévérité moyenne</strong> (1 seule source
+        contredit, cas ambigu) deviennent non bloquants : vous pouvez passer
+        outre en fournissant une justification courte. La justification est
+        ajoutée au dossier de votre upload pour la Team Pending.
+      </p>
+      <p>
+        Les blocages de <strong>sévérité haute</strong> (plusieurs sources
+        concordent, ou tag explicitement classé comme DETAG) restent en vigueur
+        pour tout le monde, sans bypass possible. Ils correspondent à des cas où
+        il n'y a pas d'ambiguïté.
+      </p>
+      <p></p>
+      <h2 id="si-vous-pensez-etre-bloque-a-tort">
+        Si vous pensez être bloqué à tort
+      </h2>
+      <p></p>
+      <p></p>
+      <ol class="list-decimal pl-6" style="margin: 0.5rem 0px">
+        <li style="margin: 0.125rem 0px">
+          <p>
+            Vérifiez que votre titre, le NFO et les noms de fichiers utilisent
+            le même tag.
+          </p>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>Si la source est un BDMV ou ISO sans NFO scène, mettez</p>
+          <pre><code>-NOTAG</code></pre>
+          <p>partout.</p>
+        </li>
+        <li style="margin: 0.125rem 0px">
+          <p>
+            Si vous êtes vraiment le releaser et que le tag n'est pas reconnu,
+            ouvrez un ticket Support pour faire ajouter votre tag au référentiel
+            par la Team Pending.
+          </p>
+        </li>
+      </ol>
+      <p></p>
+      <p></p>
+      <h2 id="pour-la-team-pending">Pour la Team Pending</h2>
+      <p></p>
+      <p>
+        Le référentiel des tags connus est consultable et modifiable depuis le
+        dashboard Team Pending :
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary-500 hover:text-primary-400 underline"
+          href="/team-pending/known-tags"
+          >/team-pending/known-tags</a
+        >. Cinq catégories possibles : Team interne, Scène, P2P externe, Détag
+        connu, Bannie. Au démarrage, le référentiel est volontairement réduit
+        (politique zéro faux positif). Étoffez-le au fil des signalements et
+        discussions team-pending.
+      </p>
+      <p>
+        Les signaux post-upload sont consultables sur
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary-500 hover:text-primary-400 underline"
+          href="/team-pending/detag-signals"
+          >/team-pending/detag-signals</a
+        >. Vous pouvez confirmer ou rejeter chaque signal. Confirmation
+        incrémente le compteur de détags 90 jours sur le profil de l'uploader.
+        Rejet sauvegarde le cas dans le corpus de faux positifs pour calibrer
+        les prochaines itérations du moteur.
+      </p>
+    </div>
+  </div>
+  <!---->
+  <div
+    data-v-6a866a45=""
+    class="px-6 sm:px-8 py-4 bg-default dark:bg-emerald-950/60 border-t border-muted dark:border-emerald-800/30"
+  >
+    <div data-v-6a866a45="" class="flex items-center justify-between">
+      <a
+        data-v-6a866a45=""
+        href="/wiki/upload-rules"
+        class="inline-flex items-center gap-2 text-sm text-default hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+        ><span
+          data-v-6a866a45=""
+          class="iconify i-heroicons:arrow-left w-4 h-4"
+          aria-hidden="true"
+        ></span>
+        Guide de l'Uploader</a
+      >
+    </div>
+  </div>
+</article>
