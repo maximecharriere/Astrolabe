@@ -9,18 +9,21 @@ zenPerDay is the torrent's share of your last daily Zen payout, as computed by c
 (zenByTorrent from /api/profile/releases-vtr). It is left empty when c411 has no value
 for the torrent yet; the site shows an estimate there, which this script doesn't compute.
 
-Needs the same C411_COOKIE / C411_USER_AGENT config as c411_smallest_torrents.py.
+Needs the C411_COOKIE / C411_USER_AGENT config described in common/c411.py.
 """
 
 import argparse
 import csv
-import os
 import sys
 import time
+from pathlib import Path
 
-import requests
+# Make the repo's common/ package importable when this script is run directly
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from c411_smallest_torrents import env, human_size, site_headers
+from common.c411 import get_json, site_headers  # noqa: E402
+from common.config import ROOT  # noqa: E402
+from common.units import human_size  # noqa: E402
 
 COLUMNS = [
     "name",
@@ -42,16 +45,6 @@ def human_duration(seconds):
     h, m = divmod(m, 60)
     d, h = divmod(h, 24)
     return f"{d}d {h:02}h {m:02}m"
-
-
-def get_json(path, headers, params=None):
-    base = env("C411_BASE", "https://c411.org").rstrip("/")
-    r = requests.get(f"{base}{path}", headers=headers, timeout=60, params=params)
-    try:
-        r.raise_for_status()
-        return r.json()
-    except Exception:
-        sys.exit(f"{path} failed (HTTP {r.status_code}): {r.text[:300]}")
 
 
 def fetch_zen(headers):
@@ -101,7 +94,10 @@ def fetch_seeds(per_page, delay, headers, zen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "-o", "--output", default="output/active_seeds.csv", help="CSV file to write"
+        "-o",
+        "--output",
+        default=str(ROOT / "output" / "active_seeds.csv"),
+        help="CSV file to write (default: output/active_seeds.csv in the repo)",
     )
     ap.add_argument(
         "--page-size", type=int, default=50, help="the server caps this at 50"
@@ -113,7 +109,7 @@ def main():
     zen = fetch_zen(headers)
     time.sleep(a.delay)
     rows = fetch_seeds(a.page_size, a.delay, headers, zen)
-    os.makedirs(os.path.dirname(a.output), exist_ok=True)
+    Path(a.output).parent.mkdir(parents=True, exist_ok=True)
     with open(a.output, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()

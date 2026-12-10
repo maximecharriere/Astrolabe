@@ -8,14 +8,10 @@ browser cookie (the API key alone gets a 401 there).
 Dry-run by default: pass --go to actually add to qBittorrent.
 
 Pick the c411 category with -c/--category (id or qBittorrent name, default books):
-  1 movies, 2 books, 3 music, 4 software, 5 games
+  1 movies, 2 books, 3 music, 4 software, 5 games, 6 emulation, 7 gps, 9 nulled, 10 3d
 Each torrent gets the matching qBittorrent category, so its save path follows that category.
 
-Config (env vars, or a .env file next to this script):
-  C411_BASE          default https://c411.org
-  C411_COOKIE        full Cookie header copied from a logged-in browser
-  C411_USER_AGENT    must match the browser's UA if the cookie includes cf_clearance
-  C411_APIKEY        optional, sent as Bearer token
+Config (env vars, or the .env file at the repo root), on top of the C411_* ones in common/c411.py:
   C411_DOWNLOAD_URL  template with {id} / {hash} placeholders
   QBIT_URL           e.g. http://localhost:8080
   QBIT_USER / QBIT_PASS
@@ -24,16 +20,18 @@ Config (env vars, or a .env file next to this script):
 """
 
 import argparse
-import os
 import sys
 import time
 from pathlib import Path
 
 import requests
-from dotenv import load_dotenv
 
-# Read settings from .env next to this script (real env vars take precedence)
-load_dotenv(Path(__file__).with_name(".env"))
+# Make the repo's common/ package importable when this script is run directly
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from common.c411 import base_url, get_json, site_headers  # noqa: E402
+from common.config import env  # noqa: E402
+from common.units import human_size  # noqa: E402
 
 # c411 category id -> qBittorrent category
 CATEGORIES = {
@@ -47,30 +45,6 @@ CATEGORIES = {
     9: "nulled",
     10: "3d",
 }
-
-
-def env(name, default=None, required=False):
-    v = os.environ.get(name, default)
-    if required and not v:
-        sys.exit(f"Missing env var {name}")
-    return v
-
-
-def site_headers():
-    # cf_clearance-style cookies are tied to the browser's User-Agent, so allow overriding it
-    h = {"User-Agent": env("C411_USER_AGENT", "Mozilla/5.0")}
-    if env("C411_APIKEY"):
-        h["Authorization"] = f"Bearer {env('C411_APIKEY')}"
-    if env("C411_COOKIE"):
-        h["Cookie"] = env("C411_COOKIE")
-    return h
-
-
-def human_size(n):
-    for unit in ("B", "KiB", "MiB", "GiB", "TiB"):
-        if n < 1024 or unit == "TiB":
-            return f"{n:.0f} {unit}" if unit == "B" else f"{n:.2f} {unit}"
-        n /= 1024
 
 
 def parse_category(value):
@@ -88,27 +62,20 @@ def parse_category(value):
 
 def fetch_site(category, count, per_page, min_size, delay, headers):
     """Use c411's own listing endpoint, which sorts by size server-side."""
-    base = env("C411_BASE", "https://c411.org").rstrip("/")
-    tpl = env("C411_DOWNLOAD_URL", f"{base}/api/torrents/{{hash}}/download")
+    tpl = env("C411_DOWNLOAD_URL", f"{base_url()}/api/torrents/{{hash}}/download")
     items, seen, page = [], set(), 1
     while len(items) < count:
-        r = requests.get(
-            f"{base}/api/torrents",
-            headers=headers,
-            timeout=60,
-            params={
+        data = get_json(
+            "/api/torrents",
+            headers,
+            {
                 "page": page,
                 "perPage": per_page,
                 "sortBy": "size",
                 "sortOrder": "asc",
                 "category": category,
             },
-        )
-        try:
-            r.raise_for_status()
-            data = r.json()["data"]
-        except Exception:
-            sys.exit(f"Listing failed (HTTP {r.status_code}): {r.text[:300]}")
+        )["data"]
         if not data:
             break
         for t in data:
@@ -177,7 +144,9 @@ def main():
         "--category",
         type=parse_category,
         default=2,
-        help="c411 category: 1/movies, 2/books, 3/music, 4/software, 5/games (default books)",
+        help="c411 category: id or name, "
+        + ", ".join(f"{cid}/{name}" for cid, name in CATEGORIES.items())
+        + " (default books)",
     )
     ap.add_argument("-n", "--count", type=int, default=10)
     ap.add_argument(

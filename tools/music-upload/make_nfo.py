@@ -8,23 +8,23 @@ playing time and total size.
 Reads the audio tags/stream info and, when present, album.json from VideoGameMusicDownloader.
 Writes <release name>.nfo next to the album folder (or in --output).
 
-Release tag: --tag, else RELEASE_TAG from the environment / .env, else NOTAG.
+Release tag: --tag, else RELEASE_TAG from the environment / the repo's .env, else NOTAG.
 
 Usage:
-  python make_nfo.py "torrents-creation/<album folder>" --tag COPE
+  python tools/music-upload/make_nfo.py "torrents-creation/<album folder>" --tag COPE
 """
 
 import argparse
-import os
 import re
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
+# Make the repo's common/ package importable when this script is run directly
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from album_meta import Album, CODEC_NAMES, format_duration, format_size, image_size
-
-load_dotenv(Path(__file__).with_name(".env"))
+from album_meta import Album, CODEC_NAMES, format_duration, image_size  # noqa: E402
+from common.config import env  # noqa: E402
+from common.units import human_size  # noqa: E402
 
 WIDTH = 70
 LABEL_WIDTH = 35
@@ -86,20 +86,20 @@ def build_nfo(album, release, source):
             out += ["", f"Disc {track.disc}"]
         artist = f"{track.artist} - " if track.artist else ""
         out.append(
-            f"{track.number:02d}. {artist}{track.title} [{format_size(track.size)}] [{format_duration(track.duration)}]"
+            f"{track.number:02d}. {artist}{track.title} [{human_size(track.size)}] [{format_duration(track.duration)}]"
         )
     out += [""]
     out += field("Tracks", len(album.tracks))
     out += field("Playing time", format_duration(album.duration))
-    out += field("Audio size", format_size(album.audio_size))
-    out += field("Total size", format_size(album.total_size))
+    out += field("Audio size", human_size(album.audio_size))
+    out += field("Total size", human_size(album.total_size))
 
     if album.extra_files:
         out += [""] + banner("OTHER FILES")
         for path in album.extra_files:
             size = image_size(path)
             dims = f" [{size[0]}x{size[1]}]" if size else ""
-            out.append(f"{album.relative(path)}{dims} [{format_size(path.stat().st_size)}]")
+            out.append(f"{album.relative(path)}{dims} [{human_size(path.stat().st_size)}]")
 
     credits = meta.get("credits", "").strip()
     description = meta.get("description", "").strip()
@@ -116,7 +116,7 @@ def build_nfo(album, release, source):
 def main():
     parser = argparse.ArgumentParser(description="Generate the C411 NFO of a music album folder.")
     parser.add_argument("folder", help="Album folder (audio files, images/, album.json)")
-    parser.add_argument("--tag", default=os.environ.get("RELEASE_TAG") or "NOTAG",
+    parser.add_argument("--tag", default=env("RELEASE_TAG") or "NOTAG",
                         help="Release tag (default: RELEASE_TAG env var, else NOTAG)")
     parser.add_argument("--source", default="WEB", help="Source shown in the NFO (default: WEB)")
     parser.add_argument("-o", "--output", help="Output folder (default: the album folder's parent)")

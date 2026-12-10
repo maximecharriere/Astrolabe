@@ -11,23 +11,23 @@ pass their URLs with --cover-url / --scan-url. Without --cover-url a placeholder
 The French description is generated from album.json (game, platforms, developer, catalog
 number, composers). Replace it with your own text with --synopsis <file>.
 
-Release tag: --tag, else RELEASE_TAG from the environment / .env, else NOTAG.
+Release tag: --tag, else RELEASE_TAG from the environment / the repo's .env, else NOTAG.
 
 Usage:
-  python make_prez.py "torrents-creation/<album folder>" --tag COPE --cover-url https://...
+  python tools/music-upload/make_prez.py "torrents-creation/<album folder>" --tag COPE --cover-url https://...
 """
 
 import argparse
-import os
 import sys
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
-from dotenv import load_dotenv
+# Make the repo's common/ package importable when this script is run directly
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from album_meta import Album, format_duration, format_size, image_size
-
-load_dotenv(Path(__file__).with_name(".env"))
+from album_meta import Album, format_duration, image_size  # noqa: E402
+from common.config import env  # noqa: E402
+from common.units import human_size  # noqa: E402
 
 # BBCode look. Check the rendering with C411's "Aperçu" and adjust here.
 ACCENT = "#a855f7"  # C411 accent violet, readable on the light and dark themes
@@ -54,7 +54,7 @@ def fr_number(text):
 
 
 def fr_size(size):
-    return fr_number(format_size(size)).replace("iB", "io")
+    return fr_number(human_size(size)).replace("iB", "io")
 
 
 def fr_join(names):
@@ -206,7 +206,7 @@ def build_prez(album, source, cover_url, scan_urls, synopsis):
 def main():
     parser = argparse.ArgumentParser(description="Generate the C411 BBCode presentation of a music album folder.")
     parser.add_argument("folder", help="Album folder (audio files, images/, album.json)")
-    parser.add_argument("--tag", default=os.environ.get("RELEASE_TAG") or "NOTAG",
+    parser.add_argument("--tag", default=env("RELEASE_TAG") or "NOTAG",
                         help="Release tag (default: RELEASE_TAG env var, else NOTAG)")
     parser.add_argument("--source", default="WEB", help="Source shown in the prez (default: WEB)")
     parser.add_argument("--cover-url", help="Hosted cover image URL (imgbox, pixhost...)")

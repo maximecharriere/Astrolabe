@@ -164,13 +164,6 @@ def format_duration(seconds):
     return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes:02d}:{secs:02d}"
 
 
-def format_size(size):
-    for unit in ("B", "KiB", "MiB", "GiB"):
-        if size < 1024 or unit == "GiB":
-            return f"{size} B" if unit == "B" else f"{size:.2f} {unit}"
-        size /= 1024
-
-
 def most_common(values):
     values = [v for v in values if v]
     return Counter(values).most_common(1)[0][0] if values else None
