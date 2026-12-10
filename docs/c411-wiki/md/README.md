@@ -1,6 +1,8 @@
 # C411 wiki — Guide de l'Uploader (Markdown copy)
 
-Converted from the saved HTML pages in `../` with pandoc (`gfm`), snapshot of 2026-11-07.
+Converted from the saved HTML pages in `../html` with pandoc (`gfm`), snapshot of 2026-11-07.
+Updated since: [Audio](cat-audio.md) and [Description & NFO](description-nfo.md) (saved 2026-12-10,
+pages last modified on C411 on 23 and 21 November 2026).
 Images (screenshots) still point to their original `i.ibb.co` URLs.
 
 ## Pages

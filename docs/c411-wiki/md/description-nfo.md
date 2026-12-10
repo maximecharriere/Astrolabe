@@ -1,6 +1,6 @@
 # Description & NFO
 
-Dernière modification par **kilian** le 25 octobre 2026 à 13:42
+Dernière modification par **Kinetix** le 21 novembre 2026 à 20:03
 
 Difficulté : Débutant
 
@@ -35,8 +35,7 @@ Ce principe encadre la qualité informative de la description. Il vise à garant
 Les éléments nécessaires de la description permettent aux peers d'avoir une présentation globale du contenu de la release, qui participent à son information.
 
 - Ces éléments sont les suivants :
-  - Une **image/bannière** représentative du contenuUn **synopsis/description** du contenu
-  - Des **screenshots** (recommandé pour vidéos et jeux)
+  - Une **image/bannière** représentative du contenuUn **synopsis/description** du contenuDes **screenshots** (recommandé pour vidéos et jeux)
 
 1.  **Les informations techniques nécessaires**
 
@@ -84,7 +83,7 @@ FervexPrez est un outil complet, largement adopté par de nombreux uploaders. Il
 
 FervexPrez étant largement utilisé au sein de la communauté P2P, **nous saluons le travail réalisé et remercions son auteur pour cette contribution.**
 
-Vous pouvez y accéder à l'url suivant : [https://yggland.fr/fervexprez/](https://yggland.fr/fervexprez/i)
+Vous pouvez y accéder à l'url suivant : [https://yggland.fr/fervexprez/](https://yggland.fr/fervexprez)
 
 ### 2. Les outils pour le NFO
 
