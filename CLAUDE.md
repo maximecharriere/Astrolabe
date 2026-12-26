@@ -28,7 +28,7 @@ around the C411 tracker (https://c411.org) and qBittorrent. See README.md for th
 
 ## Secrets
 
-`.env` holds the user's C411 session cookie and qBittorrent password. Never print, log,
+`.env` holds the user's C411 session cookie, qBittorrent password and Plex token. Never print, log,
 copy or commit it; to check a value is set, print its length only.
 
 ## C411 API notes
@@ -79,3 +79,5 @@ There is no test suite. Check changes by running the tools:
 - C411 tools: `c411_smallest_torrents.py` without `--go` is read-only. Run
   `c411_active_seeds.py` with `-o <temp file>` to avoid overwriting the user's export.
   Never run with `--go` unless the user asks: it adds torrents to their qBittorrent.
+- `playlist_to_collection.py` without `--go` is read-only. Never run it with `--go` unless the
+  user asks: it changes a collection on their Plex server.
