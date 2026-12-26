@@ -10,6 +10,7 @@ torrenting, mostly around the [C411](https://c411.org) tracker and qBittorrent.
 | [c411-smallest-torrents](tools/c411-smallest-torrents/) | Find the N smallest torrents of a C411 category and add them to qBittorrent (cheap seeds for ratio and Zen). |
 | [c411-active-seeds](tools/c411-active-seeds/) | Export all your C411 active seeds to CSV: size, seeding time, seeders, upload, category and daily Zen. |
 | [music-upload](tools/music-upload/) | Generate the NFO and the BBCode presentation of a music album to upload on C411. |
+| [c411-wiki-html2md](tools/c411-wiki-html2md/) | Convert saved C411 wiki pages to the Markdown copies in `docs/`. |
 
 Each tool folder has its own README with usage, options and notes.
 
@@ -44,7 +45,8 @@ Astrolabe/
 ├── tools/                    one folder per tool, each with a README
 │   ├── c411-smallest-torrents/
 │   ├── c411-active-seeds/
-│   └── music-upload/
+│   ├── music-upload/
+│   └── c411-wiki-html2md/
 ├── common/                   code shared by the tools (.env loading, C411 API, formatting)
 ├── docs/
 │   └── c411-wiki/            offline copy of the C411 uploader guide (HTML + Markdown)

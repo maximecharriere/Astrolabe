@@ -44,7 +44,9 @@ copy or commit it; to check a value is set, print its length only.
   `tools/c411-active-seeds/README.md`.
 - Keep a delay between requests (default 1 s); do not hammer the site.
 - `docs/c411-wiki/` is an offline copy of the C411 uploader guide (French): the reference
-  for naming, NFO and presentation rules used by `tools/music-upload/`.
+  for naming, NFO and presentation rules used by `tools/music-upload/`. When the user saves updated pages, regenerate the Markdown with
+  `tools/c411-wiki-html2md/html2md.py <page>` (not `--all`: some pages have hand edits), update
+  the dates in `docs/c411-wiki/md/README.md`, and review the change against the tools.
 
 ## Environment pitfalls (user's Windows machine)
 
