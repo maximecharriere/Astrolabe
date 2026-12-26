@@ -1,3 +1,4 @@
 requests>=2.31
 python-dotenv>=1.0
 mutagen>=1.47
+torf>=4.2
