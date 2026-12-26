@@ -9,7 +9,7 @@ torrenting, mostly around the [C411](https://c411.org) tracker and qBittorrent.
 |------|--------------|
 | [c411-smallest-torrents](tools/c411-smallest-torrents/) | Find the N smallest torrents of a C411 category and add them to qBittorrent (cheap seeds for ratio and Zen). |
 | [c411-active-seeds](tools/c411-active-seeds/) | Export all your C411 active seeds to CSV: size, seeding time, seeders, upload, category and daily Zen. |
-| [music-upload](tools/music-upload/) | Generate the NFO and the BBCode presentation of a music album to upload on C411. |
+| [music-upload](tools/music-upload/) | Prepare a music album for C411: compliant release folder, MusicBrainz / Discogs links, NFO and BBCode presentation. |
 | [c411-make-torrent](tools/c411-make-torrent/) | Create a private `.torrent` with the C411 piece size scale. |
 | [c411-wiki-html2md](tools/c411-wiki-html2md/) | Convert saved C411 wiki pages to the Markdown copies in `docs/`. |
 
@@ -53,7 +53,7 @@ Astrolabe/
 ├── docs/
 │   └── c411-wiki/            offline copy of the C411 uploader guide (HTML + Markdown)
 ├── output/                   files the tools generate (gitignored)
-├── torrents-creation/        work folder for releases being prepared (gitignored)
+├── torrents-creation/        releases being prepared: folders, .nfo, .prez.txt, .torrent (gitignored)
 ├── .env.example              template of all settings
 └── requirements.txt
 ```

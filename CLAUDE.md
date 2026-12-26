@@ -50,6 +50,13 @@ copy or commit it; to check a value is set, print its length only.
   the dates in `docs/c411-wiki/md/README.md`, and review the change against the tools.
 - The user's announce URL contains their passkey: like the cookie, never print it.
 
+## MusicBrainz API notes
+
+- `find_release.py` uses the public API (no key). It answers 503 to a User-Agent without a
+  contact URL, and rate-limits at about 1 request per second. The contact comes from
+  `MUSICBRAINZ_CONTACT` in `.env`; do not put the user's GitHub or other personal URL there
+  or in code without asking.
+
 ## Environment pitfalls (user's Windows machine)
 
 - The user's company VPN intercepts TLS: Python `requests` then fails with
@@ -62,9 +69,13 @@ copy or commit it; to check a value is set, print its length only.
 
 There is no test suite. Check changes by running the tools:
 
-- music-upload: run `make_nfo.py` / `make_prez.py` with `--stdout` on an album in
-  `torrents-creation/` and diff against the output from before the change (an existing
-  `.nfo` / `.prez.txt` there is a good baseline).
+- music-upload: the reference album is the Mario 64 download of the sibling project
+  `E:\dev\VideoGameMusicDownloader` (`downloads/Super Mario 64 Original Soundtrack (1996)`).
+  Run `prepare_release.py` on it with `-o <temp dir>`, then `make_nfo.py` / `make_prez.py`
+  with `--stdout` and `make_torrent.py`, and diff against the files in `torrents-creation/`
+  (the build is deterministic: same info hash for the same content). Never modify the
+  download folder: `prepare_release.py` only copies from it.
+- `find_release.py` without `--save` is read-only; test `--save` on a copy in the scratchpad.
 - C411 tools: `c411_smallest_torrents.py` without `--go` is read-only. Run
   `c411_active_seeds.py` with `-o <temp file>` to avoid overwriting the user's export.
   Never run with `--go` unless the user asks: it adds torrents to their qBittorrent.

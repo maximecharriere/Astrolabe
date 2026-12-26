@@ -3,15 +3,18 @@
 
 Layout follows the "Exemple NFO - Musique" of the C411 wiki (FervexPrez style):
 dotted "Label....: value" fields, a full tracklist with sizes and durations,
-playing time and total size.
+playing time and total size. Content follows the C411 Audio rules
+(docs/c411-wiki/md/cat-audio.md, "IV. Le NFO"): source, codec, quality, average bit rate
+and mode, bit depth, sampling rate, channels, tracklist, number of files, total size,
+tags and embedded cover. The MusicBrainz / Discogs IDs (--musicbrainz, --discogs) use the labels
+C411's music search reads, so the upload form finds the exact release.
 
 Reads the audio tags/stream info and, when present, album.json from VideoGameMusicDownloader.
-Writes <release name>.nfo next to the album folder (or in --output).
-
-Release tag: --tag, else RELEASE_TAG from the environment / the repo's .env, else NOTAG.
+Writes <release name>.nfo next to the release folder (or in --output). C411 forbids .nfo
+files inside the release folder.
 
 Usage:
-  python tools/music-upload/make_nfo.py "torrents-creation/<album folder>" --tag COPE
+  python tools/music-upload/make_nfo.py "torrents-creation/<release folder>"
 """
 
 import argparse
@@ -22,8 +25,10 @@ from pathlib import Path
 # Make the repo's common/ package importable when this script is run directly
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from album_meta import Album, CODEC_NAMES, format_duration, image_size  # noqa: E402
-from common.config import env  # noqa: E402
+from album_meta import (  # noqa: E402
+    Album, CODEC_NAMES, add_reference_args, add_release_args, discogs_id, format_duration, image_size, musicbrainz_id,
+    resolve_reference_args,
+)
 from common.units import human_size  # noqa: E402
 
 WIDTH = 70
@@ -47,7 +52,7 @@ def field(label, value):
     return [f"{label:.<{LABEL_WIDTH}}: {lines[0]}"] + [pad + line for line in lines[1:]]
 
 
-def build_nfo(album, release, source):
+def build_nfo(album, release, source, source_url, musicbrainz=None, discogs=None):
     meta = album.meta
     out = banner(f"{album.artist} - {album.title}")
     out += [""]
@@ -65,6 +70,10 @@ def build_nfo(album, release, source):
     out += field("Publisher", meta.get("publishers"))
     out += field("Composer", album.composers)
     out += field("Source", source)
+    out += field("Source page", source_url)
+    # "ID MusicBrainz" / "ID Discogs" are the labels C411's music search reads in the NFO
+    out += field("ID MusicBrainz", musicbrainz_id(musicbrainz))
+    out += field("ID Discogs", discogs_id(discogs))
 
     out += [""] + banner("AUDIO")
     out += field("Codec", CODEC_NAMES.get(album.codec, album.codec))
@@ -74,9 +83,15 @@ def build_nfo(album, release, source):
     out += field("Sampling rate", f"{album.sample_rate / 1000:g} kHz")
     out += field("Channels", f"{album.channels} channels ({CHANNEL_NAMES.get(album.channels, 'multichannel')})")
     out += field("Average bit rate", f"{album.average_bitrate} kb/s")
+    out += field("Bit rate mode", album.bitrate_mode)
     out += field("Encoder", album.encoder)
-    pictures = {t.picture for t in album.tracks}
-    out += field("Embedded cover", pictures.pop() if len(pictures) == 1 else "mixed")
+    incomplete = any(t.missing_tags for t in album.tracks)
+    out += field("Tags", f"{'Incomplete' if incomplete else 'Yes'} ({album.tag_format})")
+    out += field("Embedded cover", album.embedded_cover)
+    if album.front_cover:
+        size = image_size(album.front_cover)
+        out += field("Front cover", album.front_cover.name + (f" ({size[0]}x{size[1]})" if size else ""))
+    out += field("ReplayGain", "Yes" if album.has_replaygain else "No")
 
     out += [""] + banner("TRACKLIST")
     current_disc = None
@@ -92,12 +107,13 @@ def build_nfo(album, release, source):
     out += field("Tracks", len(album.tracks))
     out += field("Playing time", format_duration(album.duration))
     out += field("Audio size", human_size(album.audio_size))
+    out += field("Files", len(album.files))
     out += field("Total size", human_size(album.total_size))
 
     if album.extra_files:
         out += [""] + banner("OTHER FILES")
         for path in album.extra_files:
-            size = image_size(path)
+            size = image_size(path) if path.suffix.lower() in (".jpg", ".jpeg", ".png") else None
             dims = f" [{size[0]}x{size[1]}]" if size else ""
             out.append(f"{album.relative(path)}{dims} [{human_size(path.stat().st_size)}]")
 
@@ -115,19 +131,20 @@ def build_nfo(album, release, source):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate the C411 NFO of a music album folder.")
-    parser.add_argument("folder", help="Album folder (audio files, images/, album.json)")
-    parser.add_argument("--tag", default=env("RELEASE_TAG") or "NOTAG",
-                        help="Release tag (default: RELEASE_TAG env var, else NOTAG)")
-    parser.add_argument("--source", default="WEB", help="Source shown in the NFO (default: WEB)")
-    parser.add_argument("-o", "--output", help="Output folder (default: the album folder's parent)")
+    parser.add_argument("folder", help="Release folder (audio files, cover, Artwork/)")
+    add_release_args(parser)
+    add_reference_args(parser)
+    parser.add_argument("-o", "--output", help="Output folder (default: the release folder's parent)")
     parser.add_argument("--stdout", action="store_true", help="Print the NFO instead of writing a file")
     args = parser.parse_args()
 
     album = Album(args.folder)
-    release = album.release_name(args.tag)
-    nfo = build_nfo(album, release, args.source)
+    release = album.release_name(args.tag, args.source, args.edition)
+    resolve_reference_args(args, album)
+    nfo = build_nfo(album, release, album.source_label(args.source, args.platform),
+                    args.source_url, args.musicbrainz, args.discogs)
 
-    for warning in album.warnings:
+    for warning in album.warnings + album.check_rules():
         print(f"Warning: {warning}", file=sys.stderr)
     if album.folder.name != release:
         print(f"Warning: folder name differs from the release name\n  folder:  {album.folder.name}\n"
